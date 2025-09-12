@@ -1,5 +1,5 @@
 # ab-areal
-Computer-assisted composition in:<br>
+Computer-assisted composition:<br>
 PWGL1.0RC19.334<br>
 Opusmodus 3<br>
 <br>
