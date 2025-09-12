@@ -1,0 +1,11 @@
+#N canvas 620 301 530 327 10;
+#X obj 0 0 output 1;
+#X obj 94 0 output 3;
+#X obj 47 0 output 2;
+#X obj 141 0 output 4;
+#X obj 188 0 output 5;
+#X obj 235 0 output 6;
+#X obj 282 0 output 7;
+#X obj 329 0 output 8;
+#X obj 391 21 8ch-output-switch;
+#X coords 0 -1 1 1 374 322 2 0 0;

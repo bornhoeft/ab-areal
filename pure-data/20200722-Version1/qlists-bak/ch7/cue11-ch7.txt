@@ -1,0 +1,6 @@
+7-h_pull 0.22437;
+7-h_step 0.146815;
+7-v_pull 0.217117;
+7-v_step 0.277528;
+7-freq 18;
+7-breakpoints 5;

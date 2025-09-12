@@ -1,0 +1,171 @@
+# ABXX;
+# Achim Bornhoeft (c) 2014;
+
+# qlist file;
+
+# ------------------------------------------------------------------------------;
+
+# Start/Reset - Cue_00 set with key "r";
+
+pd dsp 0; 
+section Start/Reset; 
+cue Cue_00;
+clock-start 0; clock-reset bang;
+
+1-h_pull 1 10; 1-h_step 0.01 10; 1-v_pull 1 10; 1-v_step 0.01 10; 1-freq 0 10; 1-breakpoints 3 10; 1-waveshape sine; 1-amp-env 0 0 0 0 0 0 0;
+2-h_pull 1 10; 2-h_step 0.01 10; 2-v_pull 1 10; 2-v_step 0.01 10; 2-freq 0 10; 2-breakpoints 3 10; 2-waveshape sine; 2-amp-env 0 0 0 0 0 0 0;
+3-h_pull 1 10; 3-h_step 0.01 10; 3-v_pull 1 10; 3-v_step 0.01 10; 3-freq 0 10; 3-breakpoints 3 10; 3-waveshape sine; 3-amp-env 0 0 0 0 0 0 0;
+4-h_pull 1 10; 4-h_step 0.01 10; 4-v_pull 1 10; 4-v_step 0.01 10; 4-freq 0 10; 4-breakpoints 3 10; 4-waveshape sine; 4-amp-env 0 0 0 0 0 0 0;
+5-h_pull 1 10; 5-h_step 0.01 10; 5-v_pull 1 10; 5-v_step 0.01 10; 5-freq 0 10; 5-breakpoints 3 10; 5-waveshape sine; 5-amp-env 0 0 0 0 0 0 0;
+6-h_pull 1 10; 6-h_step 0.01 10; 6-v_pull 1 10; 6-v_step 0.01 10; 6-freq 0 10; 6-breakpoints 3 10; 6-waveshape sine; 6-amp-env 0 0 0 0 0 0 0;
+7-h_pull 1 10; 7-h_step 0.01 10; 7-v_pull 1 10; 7-v_step 0.01 10; 7-freq 0 10; 7-breakpoints 3 10; 7-waveshape sine; 7-amp-env 0 0 0 0 0 0 0;
+8-h_pull 1 10; 8-h_step 0.01 10; 8-v_pull 1 10; 8-v_step 0.01 10; 8-freq 0 10; 8-breakpoints 3 10; 8-waveshape sine; 8-amp-env 0 0 0 0 0 0 0;
+
+# ------------------------------------------------------------------------------;
+
+# ABXX - Section 1 - Cue_01 - <Comment>;
+
+0
+pd dsp 1; 
+section Section_01; 
+cue Cue_01;
+clock-start 1;
+
+1-h_pull 1 10; 1-h_step 0.01 10; 1-v_pull 1 10; 1-v_step 0.01 10; 1-freq 1 10; 1-breakpoints 3 10; 1-waveshape sine; 1-amp-env 1 5000 0 5000 1 5000 0;
+
+
+# ------------------------------------------------------------------------------;
+
+# ABXX - Section 1 - Cue_02 - <Comment>;
+
+0
+pd dsp 1; 
+section Section_01; 
+cue Cue_02;
+
+1-h_pull 0.04 5000; 1-h_step 0.01 10; 1-v_pull 1 10; 1-v_step 0.01 10; 1-freq 1 5000; 1-breakpoints 3 10; 1-waveshape sine; 1-amp-env 1 5000 0 5000 1 5000 0;
+
+
+# ------------------------------------------------------------------------------;
+
+# ABXX - Section 1 - Cue_03 - <Comment>;
+
+0
+pd dsp 1; 
+section Section_01; 
+cue Cue_03;
+
+1-h_pull 0.04 5000; 1-h_step 0.01 10; 1-v_pull 1 10; 1-v_step 0.01 10; 1-freq 2 5000; 1-breakpoints 4 10; 1-waveshape sine; 1-amp-env 1 5000 0 5000 1 5000 0;
+
+# ------------------------------------------------------------------------------;
+
+# ABXX - Section 1 - Cue_04 - <Comment>;
+
+0
+pd dsp 1; 
+section Section_01; 
+cue Cue_04;
+
+1-h_pull 0.04 5000; 1-h_step 0.03 5000; 1-v_pull 1 10; 1-v_step 0.01 10; 1-freq 2 5000; 1-breakpoints 5 10; 1-waveshape sine; 1-amp-env 1 5000 0 5000 1 5000 0;
+
+# ------------------------------------------------------------------------------;
+
+# ABXX - Section 1 - Cue_05 - <Comment>;
+
+0
+pd dsp 1; 
+section Section_01; 
+cue Cue_05;
+
+1-h_pull 0.04 5000; 1-h_step 0.03 5000; 1-v_pull 0.3 5000; 1-v_step 0.1 5000; 1-freq 3 5000; 1-breakpoints 5 10; 1-waveshape sine; 1-amp-env 1 5000 0 5000 1 5000 0;
+
+# ------------------------------------------------------------------------------;
+
+# ABXX - Section 1 - Cue_06 - <Comment>;
+
+0
+pd dsp 1; 
+section Section_01; 
+cue Cue_06;
+
+1-h_pull 0.03 5000; 1-h_step 0.04 5000; 1-v_pull 0.2 5000; 1-v_step 0.1 5000; 1-freq 4 5000; 1-breakpoints 6 10; 1-waveshape sine; 1-amp-env 1 5000 0 5000 1 5000 0;
+
+# ------------------------------------------------------------------------------;
+
+# ABXX - Section 1 - Cue_07 - <Comment>;
+
+0
+pd dsp 1; 
+section Section_01; 
+cue Cue_07;
+
+1-h_pull 0.02 5000; 1-h_step 0.05 5000; 1-v_pull 0.2 5000; 1-v_step 0.1 5000; 1-freq 5 5000; 1-breakpoints 6 10; 1-waveshape sine; 1-amp-env 1 5000 0 5000 1 5000 0;
+
+# ------------------------------------------------------------------------------;
+
+# ABXX - Section 1 - Cue_08 - <Comment>;
+
+0
+pd dsp 1; 
+section Section_01; 
+cue Cue_08;
+
+1-h_pull 0.02 5000; 1-h_step 0.07 5000; 1-v_pull 0.2 5000; 1-v_step 0.1 5000; 1-freq 6 5000; 1-breakpoints 7 10; 1-waveshape sine; 1-amp-env 1 5000 0 5000 1 5000 0;
+
+# ------------------------------------------------------------------------------;
+
+# ABXX - Section 1 - Cue_09 - <Comment>;
+
+0
+pd dsp 1; 
+section Section_01; 
+cue Cue_09;
+
+1-h_pull 0.04 5000; 1-h_step 0.1 5000; 1-v_pull 0.1 5000; 1-v_step 0.1 5000; 1-freq 7 5000; 1-breakpoints 8 10; 1-waveshape sine; 1-amp-env 1 5000 0 5000 1 5000 0;
+
+# ------------------------------------------------------------------------------;
+
+# ABXX - Section 1 - Cue_10 - <Comment>;
+
+0
+pd dsp 1; 
+section Section_01; 
+cue Cue_10;
+
+1-h_pull 0.04 5000; 1-h_step 0.03 5000; 1-v_pull 0.01 5000; 1-v_step 0.05 5000; 1-freq 8 5000; 1-breakpoints 8 10; 1-waveshape sine; 1-amp-env 1 5000 0 5000 1 5000 0;
+
+# ------------------------------------------------------------------------------;
+
+# ABXX - Section 1 - Cue_11 - <Comment>;
+
+0
+pd dsp 1; 
+section Section_01; 
+cue Cue_11;
+
+1-h_pull 0.04 5000; 1-h_step 0.03 5000; 1-v_pull 0.3 5000; 1-v_step 0.07 5000; 1-freq 9 5000; 1-breakpoints 9 10; 1-waveshape sine; 1-amp-env 1 5000 0 5000 1 5000 0;
+
+# ------------------------------------------------------------------------------;
+
+# ABXX - Section 1 - Cue_12 - <Comment>;
+
+0
+pd dsp 1; 
+section Section_01; 
+cue Cue_12;
+
+1-h_pull 0.04 5000; 1-h_step 0.06 5000; 1-v_pull 0.3 5000; 1-v_step 0.09 5000; 1-freq 10 5000; 1-breakpoints 9 10; 1-waveshape sine; 1-amp-env 1 5000 0 5000 1 5000 0;
+
+# ------------------------------------------------------------------------------;
+
+# ABXX - Section 1 - Cue_13 - <Comment>;
+
+0
+pd dsp 1; 
+section Section_01; 
+cue Cue_13;
+
+1-h_pull 0.04 5000; 1-h_step 0.06 5000; 1-v_pull 0.06 5000; 1-v_step 0.1 5000; 1-freq 11 5000; 1-breakpoints 10 10; 1-waveshape sine; 1-amp-env 1 5000 0 5000 1 5000 0;
+
+# ------------------------------------------------------------------------------;
+

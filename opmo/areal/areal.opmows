@@ -1,0 +1,12 @@
+("workspace-view/current"
+ "info/b3-bedienung.txt"
+)
+
+("workspace-view/history"
+ (("format-qlists/format-qlists.lisp" "format-qlists.lisp") ("info/b3-bedienung.txt" "b3-bedienung.txt") ("lisp/split-point.lisp" "split-point.lisp") ("qlists/ch1/ch1-amp-envs.txt" "ch1-amp-envs.txt") ("rewrite-pd-qlists.opmo" "rewrite-pd-qlists.opmo") ("qlists/ch1/cue1-ch1.txt" "cue1-ch1.txt") ("areal-organ.opmo" "areal-organ.opmo") ("areal-div.opmo" "areal-div.opmo") ("qlists-new/ch1/ch1-amp-envs.txt" "ch1-amp-envs.txt") ("qlists-new/ch1/ch1-param-envs.txt" "ch1-param-envs.txt") ("areal-qlists.opmo" "areal-qlists.opmo") ("pwgl2opmo.opmo" "pwgl2opmo.opmo") ("qlists/ch1/cue2-ch1.txt" "cue2-ch1.txt") ("qlists/ch1/cue3-ch1.txt" "cue3-ch1.txt") ("qlists/ch1/ch1-param-envs.txt" "ch1-param-envs.txt") ("qlists/ch1/cue4-ch1.txt" "cue4-ch1.txt") ("qlists/ch1/cue5-ch1.txt" "cue5-ch1.txt") ("qlists/ch1/cue6-ch1.txt" "cue6-ch1.txt"))
+)
+
+("workspace-view/layout-ratios"
+ (1 (OM-CAPI::MAIN 236 NIL 656) (OM-CAPI::EDITOR-AND-LISTENER-LAYOUT 770 NIL 225))
+)
+

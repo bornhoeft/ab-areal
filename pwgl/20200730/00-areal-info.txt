@@ -1,0 +1,40 @@
+01-amp-param-qlist
+
+Jeder Kanal hat eine individuelle Steuerung der fließenden Übergänge von Amplituden (Hüllkurven), 
+
+240 Zeitstempel = entspricht 80 Fades mit jeweils 3 Zeiten
+
+Die Zeiten sind [4-11] * 1000 = 600000 msec = 1 min
+d.h. 8 Dauern entsprechen 1 min, 24 Dauern 3 min, 240 Dauern 30 min.
+Die Liste der Zahlen [4-11] wird für jeden Kanal zufällig bestimmt.
+
+Bei 3 Dauern pro Fade gibt es alle 3 min einen deutlichen Einschnitt: 8 x 3 Dauern
+
+20 Einstellungen = 30 Stufen Klangentwicklung
+60 automatische Interpolationen.
+
+Für die Übergänge der Parameter wird der Fade in 2 Teile geteilt.
+Der Übergang erfolgt jeweils vom Anfang des Fades bis zu seiner Mitte.
+
+——
+
+02-frequencies2.pwgl
+
+40 Frequenzen exponentiell Ansteigens zwischen ca. 40 und 2000 Hz.
+03-organ-chords.pwgl
+
+Auf Halbtöne quantisiert, sind sie das Material für die Orgel 
+
+——
+04-cue-interpolations
+
+Es werden 20 musikalische "Zustände" mithilfe der grafischen Oberfläche in Pure Data gefunden, wobei der Augenmerk auf eine möglichst große Vielschichtigkeit der Klänge abzielte.
+
+In dem Pure Data patch gibt es die Möglichkeit, alle Parameter der momentanen Einstellung in ein Dokument pro Kanal zu speichern. Dieses geschieht in der Abstraction der Kanäle und wird in dem Subpatch [pd qlists] ausgelöst. Die Resultate werden in dem Unterordner "qlists" in einem jeweils separaten Ordner (ch01-ch08) abgespeichert. Diese Variante speichert jeweils einen Cue für alle Kanäle.
+
+Diese Zielpunkte werden nach einer musikalischen Dramaturgie in eine Abfolge gebracht und automatisch mit 2-4 Zwischenschritten, je nach Unterschiedlichkeit (2 wenig Unterschied, 4 mehr Unterschied) interpoliert.
+
+Für diesen Vorgang werden die Parameter für alle 8 Kanäle in einem Dokument abgespeichert. Dieses geschieht in der Abstraction der Kanäle und wird auch in dem Subpatch [pd qlists] ausgelöst. Die Resultate werden in dem Unterordner "qlists" in dem Ordner "comb" abgespeichert.
+
+In den 19 Interpolationspatches (1-cue-interp.pwgl - 19-cue-interp.pwgl) werden auch die Tonhöhen der 80 Akkorde / Skalen für die Orgel errechnet. Diese werden dann in 03-organ-chords.pwgl kopiert und dort für den Export formatiert.
+In dem OM Workspace areal.opmows gibt es eine 

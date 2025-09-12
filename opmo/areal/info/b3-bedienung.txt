@@ -1,0 +1,7 @@
+keyclicks und rotary sind für beide Manuale.
+
+chorus / vibrato kann für beide manuale separat ein- und ausgeschaltet werden 
+(das sind die Knöpfe upper / lower vibrato), die einstellung, 
+also die vibrato art bzw chorusart ist für beide gleich. 
+
+percussion sind auch für die manuale separat, das sind kurze, sinusoidale pings.

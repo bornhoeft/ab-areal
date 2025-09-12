@@ -1,0 +1,42 @@
+;;;---------------------------------------------------------
+;;;
+;;; ABXX - Areal
+;;; Copyright © 2014-2020 Achim Bornhoeft
+;;;
+;;;---------------------------------------------------------
+
+
+;;; Tests Rhythmic Construction - UNUSED
+
+(find-sum 
+(gen-eval 8 '(rnd-sum-to-size 60 19 '(2 3 4))))
+
+(find-sum 
+(flatten
+(list (gen-repeat 20 1)
+      (rnd-sum-to-size 60 19 '(2 3 4)))))
+
+(init-seed 32)
+
+(assign-variable 'voice
+(make-omn :pitch '((c5)(b4) (a4) (g4) (f4) (e4) (d4) (c4))
+         :length (gen-eval 8
+          '(gen-length 
+            (flatten
+             (list
+              (matrix-transpose	 
+               (list (gen-repeat 19 1)
+                     (rnd-sum-to-size 60 19 '(2 3 4)))) 1)) 
+            4))))
+;; command-2 for notation prewiev
+
+(ps 'gm
+    :inst '(voice0 voice1 voice2 voice3 voice4 voice5 voice6 voice7)
+    :time-signature '(4 4)
+    :output :display-midi)
+
+;;;---------------------------------------------------------
+
+;;; pan 8 channels in stereo (Reaper)
+
+(mapcar #'round (loop for i from -100 to 100 by 28.57 collect i))

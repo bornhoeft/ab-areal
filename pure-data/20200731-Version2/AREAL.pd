@@ -1,0 +1,63 @@
+#N canvas 559 59 1442 411 10;
+#X declare -path abs;
+#X obj -37 122 xclock;
+#X obj -37 -80 cnv 15 225 47 empty empty ABXX 20 24 0 16 -233017 -66577
+0;
+#X text 34 -62 Achim Bornhoeft (c) 2014;
+#X obj -37 234 cnv 15 225 88 empty empty empty 20 12 0 14 -233017 -66577
+0;
+#X obj 58 264 8ch-output-switch;
+#X obj 58 287 declare -path abs;
+#N canvas 945 468 516 516 qlists 0;
+#X obj 69 210 s cue-no;
+#X text 132 210 is received in channel subpatch [pd qlist-cues];
+#X text 126 134 save cue for each channel in seperate file;
+#X msg 110 400 clear;
+#X obj 41 461 textfile;
+#X obj 40 352 r to-textfile;
+#X obj 58 324 s bang-parameters;
+#X msg 58 299 1 \, 2 \, 3 \, 4 \, 5 \, 6 \, 7 \, 8;
+#X text 67 246 save cue for all channels in one file;
+#X text 168 325 is received in channel subpatch [pd qlist-print];
+#X obj 41 29 bng 15 250 50 0 empty empty save_parameters_to_file 17
+7 0 10 -262144 -1 -1;
+#X obj 40 105 f;
+#X floatatom 39 135 5 0 0 0 - - -;
+#X msg 19 429 write qlists/comb/cue\$1-comb.txt;
+#X obj 40 271 t f b b;
+#X obj 56 75 nbx 5 14 -1e+37 1e+37 0 0 empty empty empty 0 -8 0 10
+-262144 -1 -1 0 256;
+#X obj 56 49 r qlist-cues;
+#X obj 69 174 spigot;
+#X obj 102 136 tgl 15 0 empty empty empty 17 7 0 10 -262144 -1 -1 0
+1;
+#X text 133 351 send from subpatch in channel [pd qlist-print];
+#X connect 3 0 4 0;
+#X connect 5 0 4 0;
+#X connect 7 0 6 0;
+#X connect 10 0 11 0;
+#X connect 11 0 12 0;
+#X connect 12 0 14 0;
+#X connect 12 0 17 0;
+#X connect 13 0 4 0;
+#X connect 14 0 13 0;
+#X connect 14 1 7 0;
+#X connect 14 2 3 0;
+#X connect 15 0 11 1;
+#X connect 16 0 15 0;
+#X connect 17 0 0 0;
+#X connect 18 0 17 1;
+#X restore -21 286 pd qlists;
+#X obj 190 -80 gendy-gui 1;
+#X obj -37 -31 qlist-player qlist.txt;
+#N canvas 531 556 450 300 README 0;
+#X text -1250 29 Shift-c: toggle rec on/off;
+#X text -1251 46 Shift-n: reset soundfile numbr;
+#X restore -18 257 pd README;
+#X obj 492 -80 gendy-gui 2;
+#X obj 190 122 gendy-gui 5;
+#X obj 1096 -80 gendy-gui 4;
+#X obj 794 -80 gendy-gui 3;
+#X obj 1096 122 gendy-gui 8;
+#X obj 492 122 gendy-gui 6;
+#X obj 794 122 gendy-gui 7;

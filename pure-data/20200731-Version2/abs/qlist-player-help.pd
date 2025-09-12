@@ -1,0 +1,27 @@
+#N canvas 543 287 655 457 12;
+#X obj 40 305 r send1;
+#X obj 40 331 line;
+#X obj 43 357 hsl 128 15 0 8 0 0 empty empty empty -2 -6 0 8 -262144
+-1 -1 0 1;
+#X obj 196 331 line;
+#X obj 199 357 hsl 128 15 0 8 0 0 empty empty empty -2 -6 0 8 -262144
+-1 -1 0 1;
+#X obj 196 305 r send2;
+#X text 281 105 space = 1 line forward;
+#X text 281 128 backspace = 1 line backward;
+#X text 281 151 r = reset to first line;
+#X text 280 173 enter number to jump to cue;
+#X text 39 254 (Cue_0 is actually the first line in the qlist file.)
+;
+#X text 37 61 Creation: [qlstp <name_of_qlistfile>];
+#X text 36 271 _______________________________________________________
+;
+#X text 280 195 q = reread qlist file;
+#X text 280 217 p = print qlist file to pd window;
+#X text 36 28 [qlstp] - qlist stepper abstraction;
+#X obj 36 101 qlist-player qlist.txt;
+#X connect 0 0 1 0;
+#X connect 1 0 2 0;
+#X connect 3 0 4 0;
+#X connect 5 0 3 0;
+#X coords 0 0 1 1 200 80 0;

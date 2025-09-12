@@ -1,0 +1,11 @@
+1-h_pull 0.462126 1-h_step 0.117724 1-v_pull 0.034311 1-v_step 0.0160223
+1-freq 0 1-breakpoints 2 2-h_pull 0.547874 2-h_step 0.181904 2-v_pull
+0.0307744 2-v_step 0.0160223 2-freq 0 2-breakpoints 3 3-h_pull 0.508898
+3-h_step 0.141126 3-v_pull 0.0276023 3-v_step 0.0172274 3-freq 0 3-breakpoints
+2 4-h_pull 0.485512 4-h_step 0.1361 4-v_pull 0.013859 4-v_step 0.0266193
+4-freq 0 4-breakpoints 3 5-h_pull 0.446535 5-h_step 0.10183 5-v_pull
+0.0206519 5-v_step 0.0426502 5-freq 0 5-breakpoints 3 6-h_pull 0.251654
+6-h_step 0.0530163 6-v_pull 0.0185232 6-v_step 0.146337 6-freq 0 6-breakpoints
+2 7-h_pull 0.485512 7-h_step 0.0761886 7-v_pull 0.0185232 7-v_step
+0.252101 7-freq 0 7-breakpoints 3 8-h_pull 0.485512 8-h_step 0.0612917
+8-v_pull 0.0206519 8-v_step 0.126579 8-freq 0 8-breakpoints 2 

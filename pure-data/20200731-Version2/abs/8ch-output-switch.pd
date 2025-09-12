@@ -1,0 +1,56 @@
+#N canvas 554 319 596 591 12;
+#X obj 41 537 dac~ 1;
+#X obj 61 513 dac~ 2;
+#X obj 80 490 dac~ 3;
+#X obj 100 467 dac~ 4;
+#X obj 123 445 dac~ 5;
+#X obj 144 423 dac~ 6;
+#X obj 163 400 dac~ 7;
+#X obj 183 379 dac~ 8;
+#X msg 293 362 \; out-8matrix a1 1 0 0 0 0 0 0 0 \; out-8matrix a2
+0 1 0 0 0 0 0 0 \; out-8matrix a3 0 0 1 0 0 0 0 0 \; out-8matrix a4
+0 0 0 1 0 0 0 0 \; out-8matrix a5 0 0 0 0 1 0 0 0 \; out-8matrix a6
+0 0 0 0 0 1 0 0 \; out-8matrix a7 0 0 0 0 0 0 1 0 \; out-8matrix a8
+0 0 0 0 0 0 0 1 \;;
+#X text 160 30 rows top-to-bottom correspond to patch outputs 1-8;
+#X text 160 48 columns left-to-right correspond to soundcard outputs
+1-8.;
+#X obj 40 224 8ch-io-matrix out;
+#X obj 42 19 catch~ 1-out;
+#X obj 61 44 catch~ 2-out;
+#X obj 80 70 catch~ 3-out;
+#X obj 99 95 catch~ 4-out;
+#X obj 121 120 catch~ 5-out;
+#X obj 144 143 catch~ 6-out;
+#X obj 163 169 catch~ 7-out;
+#X obj 183 194 catch~ 8-out;
+#X obj 291 131 loadbang;
+#X obj 208 339 r divisor;
+#X obj 40 399 /~ 1;
+#X obj 60 436 /~ 1;
+#X msg 291 162 \; out-8matrix a1 1 0 0 0 0 0 0 0 \; out-8matrix a2
+0 1 0 0 0 0 0 0 \; out-8matrix a3 1 0 0 0 0 0 0 0 \; out-8matrix a4
+0 1 0 0 0 0 0 0 \; out-8matrix a5 1 0 0 0 0 0 0 0 \; out-8matrix a6
+0 1 0 0 0 0 0 0 \; out-8matrix a7 1 0 0 0 0 0 0 0 \; out-8matrix a8
+0 1 0 0 0 0 0 0 \; divisor 4 \;;
+#X connect 11 0 22 0;
+#X connect 11 1 23 0;
+#X connect 11 2 2 0;
+#X connect 11 3 3 0;
+#X connect 11 4 4 0;
+#X connect 11 5 5 0;
+#X connect 11 6 6 0;
+#X connect 11 7 7 0;
+#X connect 12 0 11 0;
+#X connect 13 0 11 1;
+#X connect 14 0 11 2;
+#X connect 15 0 11 3;
+#X connect 16 0 11 4;
+#X connect 17 0 11 5;
+#X connect 18 0 11 6;
+#X connect 19 0 11 7;
+#X connect 20 0 24 0;
+#X connect 21 0 22 1;
+#X connect 21 0 23 1;
+#X connect 22 0 0 0;
+#X connect 23 0 1 0;

@@ -1,0 +1,165 @@
+;;; ----------------------------------------------------
+
+;;; Areal 1h NEW
+;;; (c) 2023 Achim Bornhoeft
+
+;;; double the time in existing qlists
+
+;;; ----------------------------------------------------
+
+(defun read-file (pathname-string)
+  "Read content of a textfile into a list.
+   Argument: pathname as string."
+  (with-open-file (infile pathname-string)
+    (loop for num = (read infile nil)
+          until (null num)
+          collect num)))
+
+;;; ----------------------------------------------------
+;;; Before reading data remove all semicolons in file!!!
+;;; ----------------------------------------------------
+
+(defun read-directory (directory-string)
+  "Return pathnames of all files in a directory as sorted by the system."
+  (sort (uiop:directory-files directory-string) #'string< :key #'pathname-name))
+
+(setf numblists
+      (loop for i in 
+              (read-directory 
+                "~/Documents/werke/083-Areal/areal/qlists-new/amp-envs-lisp/")
+            for k = (read-file i)
+            collect (loop for j in k collect j)))
+
+;; Change data
+(setf param-lists
+      (flatten
+       (matrix-transpose
+        (loop for k from 0 to 3 ; scan through data fields
+              collect
+                (loop for i from k to (- (length numblst) (- 3 k)) by 4 
+                      ;; step through data fields
+                      if (or (= k 0) ; first
+                             (= k 3)) ; and last of the 4 fields
+                        collect (* 2 (nth i numblst)) ; double the time
+                      else
+                        collect (nth i numblst)))))) ; leave as it is
+
+;; Write to file with adding semicolons after each fourth element
+(with-open-file (stream "~/Desktop/ch1-amp-envs.txt" 
+                        :direction :output
+                        :if-exists :new-version)
+  (format stream  
+          (format nil "~{~a ~a ~a ~a~^; ~}~%" param-lists)))
+
+;; Loop in a directory and read content of all files into a nested list
+(loop for i in (uiop:directory-files "~/Documents/werke/083-Areal/areal/qlists-new/amp-envs-lisp/")
+      for k = (read-file i)
+      collect (loop for j in k collect j))
+
+;; Write pathnames of numbered filenames
+(loop for i from 1 to 4
+      collect 
+        (concatenate 'string "~/Documents/werke/083-Areal/areal/qlists-new/amp-envs-new/ch" 
+                     (write-to-string i) "-amp-envs.txt"))
+
+;;; -------------------------
+
+#|
+1) Read the contents of all qlist files in a directory 
+   without semicolons into a list of lists.
+2) Double the time values.
+3) Write new qlist files with adding semicolons."
+|#
+
+(defun doubletime-qlist-amp-envs ()
+  (let* ((data
+          (loop for i in 
+                  (sort
+                   (uiop:directory-files 
+                    "~/Documents/werke/083-Areal/areal/qlists-new/amp-envs-lisp/")
+                   #'string< :key #'pathname-name)
+                for k = (read-file i)
+                collect (loop for j in k collect j)))
+         (data-change 
+          (loop for numblst in data
+                collect
+                  (flatten
+                   (matrix-transpose
+                    (loop for k from 0 to 3 
+                          collect
+                            (loop for i from k to (- (length numblst) (- 3 k)) by 4 
+                                  if (or (= k 0)
+                                         (= k 3))
+                                    collect (* 2 (nth i numblst))
+                                  else
+                                    collect (nth i numblst))))))))
+    (loop for n from 1 to 8
+          for d in data-change
+          collect
+            (with-open-file 
+                (stream 
+                 (concatenate 'string 
+                              "~/Documents/werke/083-Areal/areal/qlists-new/amp-envs-new/ch" 
+                              (write-to-string n) 
+                              "-amp-envs.txt") 
+                 :direction :output
+                 :if-exists :new-version)
+              (format stream  
+                      (format nil "~{~a ~a ~a ~a~^; ~}~%" d))))))
+
+(doubletime-qlist-amp-envs)
+
+(defun doubletime-qlist-param-envs ()
+  (let* ((data
+          (loop for i in 
+                  (sort
+                   (uiop:directory-files 
+                    "~/Documents/werke/083-Areal/areal/qlists-new/param-envs-lisp/")
+                   #'string< :key #'pathname-name)
+                for k = (read-file i)
+                collect (loop for j in k collect j)))
+         (data-change 
+          (loop for numblst in data
+                collect
+                  (flatten
+                   (matrix-transpose
+                    (loop for k from 0 to 3 
+                          collect
+                            (loop for i from k to (- (length numblst) (- 3 k)) by 4 
+                                  if (or (= k 0)
+                                         (= k 2))
+                                    collect (* 2 (nth i numblst))
+                                  else
+                                    collect (nth i numblst))))))))
+    (loop for n from 1 to 8
+          for d in data-change
+          collect
+            (with-open-file 
+                (stream 
+                 (concatenate 'string 
+                              "~/Documents/werke/083-Areal/areal/qlists-new/param-envs-new/ch" 
+                              (write-to-string n) 
+                              "-param-envs.txt") 
+                 :direction :output
+                 :if-exists :new-version)
+              (format stream  
+                      (format nil "~{~a ~a ~a ~a~^; ~}~%" d))))))
+
+(doubletime-qlist-param-envs)
+
+;;; ----------------------------------------------------
+
+;;; Janusz' Solution:
+
+(defun remove-semicolon (string)
+  (remove ";" string :test #'string=))
+
+(setf orig "0 1-amp-env 1 11000; 11000 1-amp-env 1 6000; 6000 1-amp-env 0.2 10000; 10000 1-amp-env 1 5000;")
+(setf pd1 (string-to-list (remove-semicolon orig)))
+(setf pd2 (gen-divide 4 pd1))
+(setf pd3 (loop for i in pd2 collect (list (* 2 (1~ i)) (2~ i) (3~ i) (* 2 (4~ i)))))
+
+(join-string-list
+ (loop for i in pd3
+       collect (string-replace " ;" ";" (join-string-list (list (list-to-string i) ";")))))
+;; => "0 1-amp-env 1 22000; 22000 1-amp-env 1 12000; 12000 1-amp-env 0.2 20000; 20000 1-amp-env 1 10000;"
